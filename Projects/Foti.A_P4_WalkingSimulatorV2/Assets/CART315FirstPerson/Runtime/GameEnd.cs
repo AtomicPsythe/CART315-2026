@@ -1,11 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Cart315.FirstPerson
 {
-    public class GameEndSequence : MonoBehaviour
+    public class GameEnd : MonoBehaviour
     {
+        // scene restart variables
+        [SerializeField] private string walkingSimSceneName = "WalkingSim";
+        [SerializeField] private float waitAfterScream = 3.0f;
+        
         // fade to black variables
         [SerializeField] private Image fadePanel;
 
@@ -62,6 +67,10 @@ namespace Cart315.FirstPerson
 
             panelColor.a = 1f;
             fadePanel.color = panelColor;
+
+            // waits for the scream to finish in the dark, then restarts the game
+            yield return new WaitForSeconds(waitAfterScream);
+            SceneManager.LoadScene("WalkingSim");
         }
     }
 }

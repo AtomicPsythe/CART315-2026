@@ -40,8 +40,52 @@
 
 11/10/2026
 
-- 
+- added a couple more pieces of grass, tree stumps, and rocks in the environment
+- also added a well far in the distance 
+- found and followed this unity tutorial for the paper note asset
+	- https://www.youtube.com/watch?v=cMTCx4_5Jqc
+- tomorrow i will be following said video to create the paper notes and scatter them around the map
 
 11/11/2026
 
-- 
+- as a result, i made the 3 note assets and scattered them around the map where each note reveals part of a full message and the goal is to find all 3 of them to complete the game (inspired by Slenderman + main gameplay mechanic)
+- i also imported this font from google fonts since it seemed to fit the horror aesthetic im trying to achieve
+	- https://fonts.google.com/specimen/Reenie+Beanie?preview.script=Latn
+- the asset pack where the battery was from included a script for the items to rotate on an x/y/z axis, so i copied that onto the notes items so that they match the look and rotation of the batteries
+- i also imported and attached the following paper flip sound effect for when the player interacts with the notes
+	- https://pixabay.com/sound-effects/page-flip-smaller-page-453027/
+- i used the following asset from rawpixel for the paper when the player interacts with it and has the message written upon it
+	- https://www.rawpixel.com/image/6515843/png-torn-paper-texture
+- to ensure that all 3 notes are collected before completing the game i made a script called NoteController which checks if all 3 notes are collected, and if they are fades to the GameEnd scene which reveals the full message and then reveals a woman screaming, which is an audio i found from pixabay
+	- https://pixabay.com/sound-effects/horror-woman-screaming-sfx-screaming-sound-effect-320169/
+- for a nice quality of life change, i can include a note counter below the battery percentage stating how many notes the player has found and how many are missing
+- still need to look into finding/making an asset for the piles of snow to scatter around the terrain
+- can always look into adding more environmental elements to populate the space
+- i also wanted to add wood crackling, howling, and/or other creepy sound that play in the environment but only occasionally to psyche out the player and add to the ambiance, so that is also something i have to look into 
+- another nice quality of life change i can add to the GameEnd scene is to have it transition back to the beginning of the WalkingSim scene so it has a smooth loop for the gameplay
+
+11/12/2026
+
+- presented the WIP to the class and teacher and received the following feedback:
+	- add footprints in the snow leading towards the notes to guide the player in the right direction (gives incentive to use the flashlight)
+	- make certain areas darker to give incentive to use the flashlight
+	- add a sound that gets stronger around the messages to guide the player in that direction
+
+11/13/2026
+
+- sourced this asset that includes snow piles and placed they around the terrain
+	- https://assetstore.unity.com/packages/3d/environments/low-poly-winter-log-cabin-pack-347838
+
+11/14/2026
+
+- created a script with an array that contains all of the random noises and sounds i want to have play at random times around the player and used vector2 and vector3 to create a radius around the player that will have one of the random sounds play within said radius making it sound either super close or super far
+- here are the sounds i imported and used for this:
+	- https://pixabay.com/sound-effects/film-special-effects-wooden-crate-smash-1-387904/
+	- https://pixabay.com/sound-effects/nature-branches-snapping-northern87-14544/
+	- https://pixabay.com/sound-effects/film-special-effects-heavy-walking-footsteps-352771/
+	- https://pixabay.com/sound-effects/nature-footsteps-in-snow-335506/
+	- https://pixabay.com/sound-effects/nature-branch-drag-329004/
+	- https://pixabay.com/sound-effects/nature-wolf-howling-type-04-293317/
+- once that was made i added the sounds and it worked flawlessly!
+- i also used the decals once again to place my footprint material around the terrain where the notes are to guide the player in that general direction
+- edited the GameEnd script so that the end of the game loops back to the beginning of the walking simulator
