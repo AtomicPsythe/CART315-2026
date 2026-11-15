@@ -35,14 +35,25 @@ namespace Cart315.FirstPerson
             }
         }
 
+         // displays the note counter directly under the battery percentage
+        private void OnGUI()
+        {
+            if (PlaygroundInstructions.IsReadingNote) return;
+
+            GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
+            GUI.Label(new Rect(850, 50, 250, 30), $"Notes: {notesCollected} / {totalNotesRequired}", style);
+        }
+
         // keeps track of notes that are collected, if all are collected triggers GameEnd
         public void CollectNote()
         {
+            if (isTransitioning) return;
+            
             notesCollected++;
 
             if (notesCollected >= totalNotesRequired)
             {
-                SceneManager.LoadScene("GameEnd");
+                StartCoroutine(FadeAndLoadEnding());
             }
         }
 

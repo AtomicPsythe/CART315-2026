@@ -1,91 +1,81 @@
 11/7/2026
 
-- duplicated the walking sim project to make v2
-- brainstormed some possible improvements and ideas
-- came up with the following:
+	When it was announced that we would be working on a second version of our walking simulators, I was thrilled since I loved making my first version so much and had so many ideas to make it even better after submitting it. With that being said, I immediately started to brainstorm ideas for possible improvements that I could make to it within the scope of 1-2 gameplay mechanics and or a drastic environmental change. After pondering on it for a day, these are some points that I concluded on:
+	
 	- make paths in the forest with gates that open and close at will (look at what we did during class) -> like until dawn opening and closing gates
 	- add piles of snow, leaves blowing in the wind, branches on the ground and make paths of snow where people have walked
 	- make decisions appear in certain areas in the environment
 	- sound goes mute when you are in a specific area in the scene
 	- stamina bar
 	- toggleable flashlight
-- after thinking on these improvements, i decided to go with the toggleable flashlight, improving the environment look with piles of snow, leaves blowing in the wind and branches and leaves on the ground, and add an explorable cabin in the distance maybe. 
-- i first started with the toggleable flashlight, where i created a script that would slowly tick down the flashlight's battery over time when its in use and would dim when the flashlight is below 30% and would turn off when it reaches 0%. i made it toggleable using the F key so it isn't on all the time
-- i used the following click sound effect for when it turns on and off
-	- https://pixabay.com/sound-effects/technology-turning-on-and-off-a-flashlight-click-sound-502512/
-- i also added a panting noise for whenever the player is in motion to make the experience feel more real and alive
-	- https://pixabay.com/sound-effects/film-special-effects-panting-7108/
-- when making the flashlight, I thought to myself if there should be a way where the player can recharge their battery, so I decided to add floating battery collectibles around the map. the battery collectible was used via the following asset from the unity asset store
-	- https://assetstore.unity.com/packages/3d/props/simple-gems-and-items-ultimate-animated-customizable-pack-73764
-- i also added a spot light to the battery so it looks like its shining in the distance to attract the player towards it. in doing so, i also added a battery collectible script so that it can be collected and naturally recharge the flashlight's battery
-- the next improvements that i need to work on are to scatter the batteries across the map, look into potentially adding a script to make the weather feel more random, add more piles of snow and scatter leaves and sticks/branches around the map, and potentially look into adding a cabin somewhere in the terrain
-- i also need to solidify my gameplay element for the project
+	
+	The idea for the gates emerged from the project's main inspiration, Until Dawn, as there are many interactable gates within the game that the players have to open or close in order to explore certain areas. Similarly, adding additional environmental elements such as piles of snow, leaves blowing in the wind, branches scattered across the ground, and visible paths where people have walked was inspired by Until Dawn's setting as well. The idea for the decision making was a spur of the moment idea, that after some thought sounded a bit too challenging for the scope of this prototype but I wanted to include it regardless. Lastly, the final two implementations I came up with was a stamina bar for the player and to have the flashlight be toggleable, paying homage to the classic tension-building mechanic in horror games.
+
+	After considering these possibilities, I decided to focus on three main improvements: first being the toggleable flashlight, second being adding more environmental details to the landscape, and third being to implement an explorable cabin in the distance. To begin, I started by tackling the flashlight where I created a script that gradually depleted the flashlight's battery as it was being used. Subsequently, if the flashlight dropped below 30%, the light would begin to dim until it reached 0% where it would then fully turn off. To make it toggleable, I assigned the F key to be able to turn it on and off, providing the player with more control over the luminosity of what's directly in front of them. I also added a clicking sound effect whenever the flashlight is switched on or off that was sourced from Pixabay (https://pixabay.com/sound-effects/technology-turning-on-and-off-a-flashlight-click-sound-502512/). In addition to the flashlight, I decided to add a panting sound effect to the player, to make them appear as human, also sourced from Pixabay (https://pixabay.com/sound-effects/film-special-effects-panting-7108/). In doing so, these two additions alone make the experience feel more realistic and give the impression that the character is exhausting themselves, while navigating the snowy tundra.
+
+	While working on the flashlight, it made me think, how would the player be able to replenish their flashlight's battery? This was something I hadn't considered until now but ultimately would've become a huge gameplay flaw. As a result, this led me to introduce collectible batteries that would be scattered throughout the map. I sourced an animated collectible asset pack from the Unity Asset Store that included a battery as one of the models and had a script for its axis rotation (https://assetstore.unity.com/packages/3d/props/simple-gems-and-items-ultimate-animated-customizable-pack-73764). Once they were imported, I placed one as an example in front of the player and it worked amazingly! From here, my next priorities are to scatter the remaining batteries, investigate different ways to make the weather more chaotic, and to continue populating the environment with piles of snow, leaves, sticks, and branches. Most importantly, I need to settle on a core gameplay mechanic, so that the experience goes beyond simply exploring the environment.
 
 11/8/2026
 
-- scattered 6 batteries across the terrain
-- duplicated the blizzard twice, made one version more erratic and chaotic and made the other version more serene and calm so that the blizzard looks and feels more realistic and less calculated and organized
-- after testing the walking simulator, I am satisfied with the way the panting is already being translated, so that is no longer an edit that needs to be done
-- have to search for piles of snow, rocks, leaves, and branches assets to add and scatter across the terrain 
+	The second day of development began right where I left off, being scattering the remaining battery collectibles around the terrain. I duplicated the prefab and strategically placed the batteries in areas that they would have to find them in order to replenish their battery. Once that was done, I decided to make some changes to my blizzard particle system on a duplicated version to see how chaotic I can make it. However, instead of making a version that was more chaotic, I ended up making a variation that was more calmer. From this, I decided it would be interesting to have them both present in the scene, because when they are both active, it appeared more natural instead of calculated and uniform.
+
+	After changing the walking simulator a fair bit, I decided to test it out to see how the game felt and I was satisfied with it! The panting translated great and worked perfectly with the player's movement, the blizzard changes made the environment already feel so dynamic, and the flashlight and battery mechanic added a sense of strategy and guided exploration, respectively, for the player. That being said, my next priorities were to find or make suitable environmental assets, specifically piles of snow, rocks, leaves, and branches, to scatter throughout the terrain to introduce more variation in the landscape and to brainstorm an additional gameplay mechanic.
 
 11/9/2026
 
-- had a potential idea for a gameplay goal for the player, where 3-4 parts of a note are scattered along the terrain and the player has to find them in order to "complete" the walking simulator. work in progress idea but can be fun to implement
-- imported the following asset pack into the project, as it contains a lot of useful environmental elements that are already covered in snow and a low poly cabin and chest that I can use for the the player to explore and find collectibles
-	- https://assetstore.unity.com/packages/3d/environments/landscapes/lowpoly-forest-pack-winter-129565
-- scattered some snowy grass, rocks, and tree stumps around the environment to make it look more real and natural. added a well in the center of the terrain and a cabin with a chest inside for the player to find and explore. 
-- will look into adding more rocks/trees/logs/tree stumps around the terrain
-- have to look into making/finding the note asset to scatter around the terrain for the player to find to reveal some kind of hidden message
-- still need to figure out how to add piles/lumps of snow on the terrain (can also be an asset that I can find)
+	Between yesterday and today's development days, I did some research on popular horror games and studied their gameplay mechanics to gain some inspiration for my project. One game that particularly stood out to me was Slenderman and the notes that the player had to find in the game. I loved how each note stood out on its own, but when they were all put together revealed a larger hidden message. As a result, this inspired me to create handwritten notes and scatter them around the map for the player to find, that when put together, reveal a larger scary message at the end of the game. By scattering them in different areas of the environment, it encourages the player to explore while introducing an element of mystery into the gameplay experience. While this idea is just a concept, I really do like it and want to explore and refine it further.
+
+	To continue, I also imported another asset pack from the Unity Asset Store that featured several useful environmental assets that were already covered in snow, such as a low-poly cabin and chest that I can incorporate into the terrain (https://assetstore.unity.com/packages/3d/environments/landscapes/lowpoly-forest-pack-winter-129565). These assets would aid in populating the environment while also maintaining the visual style I already had. After importing the asset pack, I began scattering snowy grass, rocks, and tree stumps using the paint trees setting in the terrain inspector to make the landscape feel more natural and detailed. The asset pack also included a well, along with the cabin and chest, that I placed in the terrain, thinking it would be good areas to place some of the note collectibles in the future.
+
+	In doing so, this session has helped me consider environments as areas of exploration, guidance, and discovery rather than just a visual representation of an area. Adding recognizable structures, such as the well and cabin, gives the player areas to investigate and in turn find the note fragments in said surrounding areas. Moving forward, I want to continue adding more environmental elements to further populate the terrain and make it feel more complete. Furthermore, I need to either find or create the asset for the notes and decide what I want each note to say and how they come together to reveal a hidden larger message. Lastly, as said before, I am still in the search for a snow pile asset or for a way to make said asset.
 
 11/10/2026
 
-- added a couple more pieces of grass, tree stumps, and rocks in the environment
-- also added a well far in the distance 
-- found and followed this unity tutorial for the paper note asset
-	- https://www.youtube.com/watch?v=cMTCx4_5Jqc
-- tomorrow i will be following said video to create the paper notes and scatter them around the map
+	Following yesterday's advancements, I added more pieces of grass, tree stumps, and rocks until I was satisfied with the appearance of the terrain. Once that was done, I began doing some research on how to create the note assets and landed on a fantastic tutorial that demonstrated how to create and implement paper into a 3D scene (https://www.youtube.com/watch?v=cMTCx4_5Jqc). However, instead of having the paper appear on a flat surface as the tutorial showed, I wanted my notes to float around, similar to how my batteries appeared, by adding the same script the batteries had allowing them to rotate on an axis. In doing so, it creates a sense of continuity amongst all of the interactable items in the scene. While the tutorial has not been done just yet, it has given me some much-needed guidance on how to approach this gameplay mechanic. Tomorrow's goal is to follow the tutorial and create my note assets along with scattering them and coming up with each note's message. This will help to create a core gameplay mechanic transforming the walking simulator into an actual playable game.
 
 11/11/2026
 
-- as a result, i made the 3 note assets and scattered them around the map where each note reveals part of a full message and the goal is to find all 3 of them to complete the game (inspired by Slenderman + main gameplay mechanic)
-- i also imported this font from google fonts since it seemed to fit the horror aesthetic im trying to achieve
-	- https://fonts.google.com/specimen/Reenie+Beanie?preview.script=Latn
-- the asset pack where the battery was from included a script for the items to rotate on an x/y/z axis, so i copied that onto the notes items so that they match the look and rotation of the batteries
-- i also imported and attached the following paper flip sound effect for when the player interacts with the notes
-	- https://pixabay.com/sound-effects/page-flip-smaller-page-453027/
-- i used the following asset from rawpixel for the paper when the player interacts with it and has the message written upon it
-	- https://www.rawpixel.com/image/6515843/png-torn-paper-texture
-- to ensure that all 3 notes are collected before completing the game i made a script called NoteController which checks if all 3 notes are collected, and if they are fades to the GameEnd scene which reveals the full message and then reveals a woman screaming, which is an audio i found from pixabay
-	- https://pixabay.com/sound-effects/horror-woman-screaming-sfx-screaming-sound-effect-320169/
-- for a nice quality of life change, i can include a note counter below the battery percentage stating how many notes the player has found and how many are missing
-- still need to look into finding/making an asset for the piles of snow to scatter around the terrain
-- can always look into adding more environmental elements to populate the space
-- i also wanted to add wood crackling, howling, and/or other creepy sound that play in the environment but only occasionally to psyche out the player and add to the ambiance, so that is also something i have to look into 
-- another nice quality of life change i can add to the GameEnd scene is to have it transition back to the beginning of the WalkingSim scene so it has a smooth loop for the gameplay
+	Picking up from where I left off yesterday, I followed the tutorial for the note asset and successfully created the three note collectibles that were scattered around the map. The video also taught me how to make a crosshair to guide the player on what they are interacting with, which was very interesting to learn how to make and was not on my radar to include! Each note contains a different portion of a larger message and when they are all found by the player, it fades to another scene revealing the full note. To write the messages on the notes themselves, I wanted to use a font that matched the horror aesthetic and found Reenie Beanie on Google Fonts (https://fonts.google.com/specimen/Reenie+Beanie?preview.script=Latn).
+
+	Once this was imported, I tested it out on one of the notes and found an appropriate color for the message and was sold immediately. As stated in yesterday's entry, I added the script from the battery's asset pack to each of the note objects in order for them to rotate on the same axis as the batteries for consistency. When I was testing collecting the notes, I felt a lack of immersion when interacting with the notes, so I decided to add a paper flipping sound when the player clicks on them to make it sound like they are physically picking up each note. This sound was sourced by Pixabay as well (https://pixabay.com/sound-effects/page-flip-smaller-page-453027/). For the actual note itself, I sourced an image from Rawpixel of a beige torn piece of paper that I thought would fit right into the scene nicely (https://www.rawpixel.com/image/6515843/png-torn-paper-texture). To ensure that the game ends only once the three notes are collected, I created a script that checks if all notes were collected, and if they are initiates a transition to the GameEnd scene. The ending reveals the complete message before fading to black and playing the sound of a woman screaming, sourced from Pixabay (https://pixabay.com/sound-effects/horror-woman-screaming-sfx-screaming-sound-effect-320169/). The reason why I organized for the ending to play out this was to reveal an unexpected conclusion to the game after collecting all the notes. Implementing this mechanic was an important step in the development of this project, as it establishes a clear object for the player and a reason for them to want to explore the environment. In creating this mechanic, it also taught me how different elements can come together to create a cohesive experience, such as collectibles, typography, audio, and transitions. Additionally, the note mechanic introduced a narrative element to the game without including dialogue or cutscenes, which is something I have never done before and something I am proud to have made work!
+
+	That being said, there is still a lot of improvements needed to be done. For one, a nice quality of life change would be to add a note counter beneath the flashlight's battery percentage to show the player how many notes are left to be collected. I am also still on the search for finding or creating piles of snow for my environment. A feature that I want to include that came to me when creating the GameEnd scene was to introduce occasional environmental sounds, like wood crackling, howling, or other unsettling sounds that play at random times throughout the environment. In doing so, these sounds can help create tension and uneasiness within the player as they explore the terrain in search for the notes. Finally, I would like to improve the GameEnd scene by having it transition back to the beginning of the game after it reveals the final message and fades to black for a seamless gameplay loop.
 
 11/12/2026
 
-- presented the WIP to the class and teacher and received the following feedback:
+	Today there were no active developments on the project, as I had to present my work in progress to the class for feedback! These are the pointers I noted down after my presentation:
+	
 	- add footprints in the snow leading towards the notes to guide the player in the right direction (gives incentive to use the flashlight)
 	- make certain areas darker to give incentive to use the flashlight
 	- add a sound that gets stronger around the messages to guide the player in that direction
 
+	I loved the idea of adding footprints around the areas where the notes are as it gives the player a sense of direction as to where to begin looking for the notes and incentivizes the player to use their flashlight to be able to spot out these footprints. This will be an added component to add to the game on top of the components listed in yesterday's entry.
+
 11/13/2026
 
-- sourced this asset that includes snow piles and placed they around the terrain
-	- https://assetstore.unity.com/packages/3d/environments/low-poly-winter-log-cabin-pack-347838
+	Today's development day was another short one, where all that was done was finally source an asset pack that has varying piles of snow that I can place in my environment. These piles of snow will be placed in a way to indicate that it has been snowing on these mountains long before the player has arrived, making it feel more natural and appear more realistic. Also, with it having three different piles of snow it will add some visual contrast to the snowy mountains, which will be a nice visual touch! This will be added to the list of things needed to be done, being the randomly playing sounds, the transition from GameEnd to the beginning of the game, and the footprints near the notes.
 
 11/14/2026
 
-- created a script with an array that contains all of the random noises and sounds i want to have play at random times around the player and used vector2 and vector3 to create a radius around the player that will have one of the random sounds play within said radius making it sound either super close or super far
-- here are the sounds i imported and used for this:
+	Today marks one of the last days of development, where all of the missing puzzle pieces come together! The first thing I did was create a script for the random sounds, where I made an empty array, that I will later fill with the audio assets, that will pick a sound to play at random times around the player's radius. The player's radius is created and determined using Vector2 and Vector3 and the sound can be played anywhere within that radius to make it sound very close or further away for an added level of mystery. As for the sounds themselves, I sourced them all from Pixabay, once again, and used a variety of different ones that I feel matched the tone of the setting.
+
 	- https://pixabay.com/sound-effects/film-special-effects-wooden-crate-smash-1-387904/
 	- https://pixabay.com/sound-effects/nature-branches-snapping-northern87-14544/
 	- https://pixabay.com/sound-effects/film-special-effects-heavy-walking-footsteps-352771/
 	- https://pixabay.com/sound-effects/nature-footsteps-in-snow-335506/
 	- https://pixabay.com/sound-effects/nature-branch-drag-329004/
 	- https://pixabay.com/sound-effects/nature-wolf-howling-type-04-293317/
-- once that was made i added the sounds and it worked flawlessly!
-- i also used the decals once again to place my footprint material around the terrain where the notes are to guide the player in that general direction
-- edited the GameEnd script so that the end of the game loops back to the beginning of the walking simulator
+
+	Once those were added into the array, I created an empty game object, assigned the script and attached the player to it. Once I tested it a few times to ensure the sounds played randomly and at varying distances, the results were flawless!
+
+	My next goal was the footprints around the notes. This was relatively simple, since I had already used decals to create the player's footprints, so all that needed to be done was to create a URP decal projector object, attach my footprint material and place it anywhere I wanted in the map around the notes. A URP decal projector essential acts like a stamp, so I was able to seamless copy multiple footprints around the terrain.
+
+	Lastly, the final change needed to be done was to loop the end of GameEnd back to the beginning of the game, which was done by simply adding 4 lines of code to the end of the GameEnd script. Overall, these changes helped bring together several of the ideas I had been considering throughout the development of this project. The randomized environmental sounds introduced tension and unpredictability, while the footprint provided guidance towards the notes, that would've otherwise been very difficult to locate for the player. I also found it nice to have revisited an old element of the first version of the walking simulator and use it in a new way, being the decals for the footprints. This shows how previously developed elements can always be reused and reinterpreted in new ways, rather than constantly creating everything new from scratch.
+
+	At this stage of the project, all that is left to do is to clean up the project files, test the game a couple more times to ensure the functionality of every element is correct and it'll be completed! 
+
+11/15/2026
+
+	On the final day of development, there was a surprise element I forgot to include days ago, the note counter on the screen! It completely slipped my mind, and I was reviewing all of the scripts and testing the game I had noticed that it was absent since I had never done it. All I needed to do was to open the NoteManager script and follow the same GUIStyle format code as I did for the flashlight's battery but slightly place it underneath it. I had also forgotten to change a part in the script that checked if all the notes were collected, then to fade to the GameEnd scene, so I just changed one line from SceneManager.LoadScene("GameEnd"); to StartCoroutine(FadeAndLoadEnding());. While I don't think there are more changes and edits to be done, I will continue to test the game until the submission date to ensure it runs well and that everything functions as planned!
+
+	This prototype is probably the one I am the proudest of and most attached to, since I spent so much time researched and testing different components to make sure they worked together nicely. Being able to also create another horror game was a privilege for me, as I love developing horror games any chance I can get, since I always get very attached to them. In that same vein, being able to create something remotely similar to Until Dawn, one of my favorite games, was truly an honor and joy, something am deeply proud of myself for being able to create and achieve!
