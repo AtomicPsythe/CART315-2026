@@ -34,9 +34,23 @@
               "icon": "lucide-file",
               "title": "Journal 4 Walking Simulator V2"
             }
+          },
+          {
+            "id": "fce0d5dc4c6cafcf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Journal/Journal 5 Final Project.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Journal 5 Final Project"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -200,19 +214,21 @@
       "bases:Create new base": false
     }
   },
-  "active": "8e596b956205fb55",
+  "active": "fce0d5dc4c6cafcf",
   "lastOpenFiles": [
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/sc.skyboxes.demo.runtime/sc.skyboxes.demo.runtime.csproj.AssemblyReference.cache",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/sc.skyboxes.demo.runtime/sc.skyboxes.demo.runtime.GeneratedMSBuildEditorConfig.editorconfig",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Cart315.FirstPerson/Cart315.FirstPerson.GeneratedMSBuildEditorConfig.editorconfig",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Cart315.FirstPerson.Editor/Cart315.FirstPerson.Editor.GeneratedMSBuildEditorConfig.editorconfig",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Cart315.FirstPerson/Cart315.FirstPerson.csproj.AssemblyReference.cache",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Cart315.FirstPerson.Editor/Cart315.FirstPerson.Editor.csproj.AssemblyReference.cache",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Assembly-CSharp-Editor/Assembly-CSharp-Editor.csproj.AssemblyReference.cache",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Assembly-CSharp-Editor/Assembly-CSharp-Editor.GeneratedMSBuildEditorConfig.editorconfig",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Assembly-CSharp/Assembly-CSharp.csproj.AssemblyReference.cache",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/obj/Assembly-CSharp/Assembly-CSharp.GeneratedMSBuildEditorConfig.editorconfig",
-    "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/bin/Debug",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1c/1c1c39ea24890a029549c30de8d39f7f",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1ac7b02078bb8ce50382b0609e9df287",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1ab887bb04c43b691582c86b9ea9a966",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a8636216f8f43f0e2f8e54072b701c4",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a35edff40d397b14fbed26047003f46",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a4203a132177007d75f0538daf4c37d",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a835c351a610c1c48422a5e3438b5b8",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a2a936547869dc6516379642119dcfa",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1a/1a0d395af4b5540e044dd1b6ea5ba1a8",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1b/1bc42fdf179885ef30366362e49af39b",
+    "Projects/Foti.A_P5_FinalProject/Temp/UnityTempFile-dd4ade01623a33f479b7494db8ab02e7/package/ProjectData~/Library/Artifacts/1b/1ba05b4c952fe1c027392e60f438a666",
+    "Journal/Journal 4 Walking Simulator V2.md",
+    "Journal/Journal 5 Final Project.md",
     "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/PostProcessingOutput/lightmapRequest0/Lightmap-0_comp_dir.png",
     "Projects/Foti.A_P4_WalkingSimulatorV2/Assets/External Assets/Small Hearth Studios/Low_Poly_Winter_Cabin/Textures/winter_pack_texture.png",
     "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/Export Package/7f79371790e3aaf4a703f3af68fc0bd9/6ef2e71435957cd409ea6f2face4c335/preview.png",
@@ -224,7 +240,6 @@
     "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/Export Package/7f79371790e3aaf4a703f3af68fc0bd9/109c04fddd22e4344a2f81fc5e02ee6a/preview.png",
     "Projects/Foti.A_P4_WalkingSimulatorV2/Temp/Export Package/7f79371790e3aaf4a703f3af68fc0bd9/101f2c0446bd1bc4b989b9e9d7ecdeea/preview.png",
     "Journal/Journal 3 Walking Simulator.md",
-    "Journal/Journal 4 Walking Simulator V2.md",
     "Reflections/Reflective Reading 3 The Anatomy of Prototypes Prototypes as Filters, Prototypes as Manifestations of Design Ideas.md",
     "Reflections/Reflective Reading 2 Schön and Bennett Reflective Conversation With Materials.md",
     "Reflections/Reflective Reading 1 The Stuff Games Are Made Of (P. Barr) Chapter 2.md",
@@ -246,7 +261,6 @@
     "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.shadergraph@30c2e3926b79/Documentation~/snippets/sample-nodes/nodes-sample-mip-bias-sample-mode-table.md",
     "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.shadergraph@30c2e3926b79/Documentation~/snippets/sample-nodes/nodes-sample-fragment-lod.md",
     "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.shadergraph@30c2e3926b79/Documentation~/snippets/sample-nodes/nodes-sample-errors.md",
-    "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Documentation~/snippets/vs-with-graph-open-ff.md",
-    "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Documentation~/snippets/vs-visual-scripting-window.md"
+    "Projects/Foti.A_P3_WalkingSimulator/Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Documentation~/snippets/vs-with-graph-open-ff.md"
   ]
 }
