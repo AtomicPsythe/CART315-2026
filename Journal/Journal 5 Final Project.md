@@ -37,3 +37,16 @@
 	- https://assetstore.unity.com/packages/3d/props/industrial/pipes-free-collection-215079?srsltid=AYCX9vJoBM70WlNkaSWCuwfxYql-T7gu1JdJ8i5KKA_267M0Hs_3Hz1P
 
 11/23/2026
+
+- added materials to all of the prefab objects that did not have already assigned materials (rope railing, painting frames, art piece information stands, exhibit stands)
+- imported the following door asset pack from the unity asset store as it contains door assets as well as functional code for the doors to open and close based on proximity. will need to tweak this going forward to have some doors be openable via key then be openable based on proximity
+	- https://assetstore.unity.com/packages/templates/systems/easy-door-system-309567
+- still need to go back in and adjust some of the width and height of the doors to make sure they are all accurate size wise to the player
+- here are the remaining goals to achieve:
+	- add light models to the rooms and find a way to turn them on and off
+	- create or import images for the paintings and art piece information stands to fill the empty material slots
+	- come up with riddles for the art piece information stands that will lead the player to the front desk which has the keys to all of the museum rooms (make sure the doors are only openable via key at first then be able to pass through them freely after) (task 1)
+	- make paper collectibles for the inventory room with parts of a 4 digit code on each to unlock the electrical box (task 2)
+	- once in the electrical room the player has to choose between one of three electrical boxes in which the code applies to and turns the power on, when they choose the correct electrical box they have to play a game where the player connects the same colored wires to each other to turn the power back on which opens the front door allowing them to leave (task 3)
+	- have a time indicator on the top left/right corners which states what time it is. if the clock hits midnight the game resets itself and the player has to do the tasks all over again (can have time go by faster every time it resets)
+	- create the outdoor area once the player leaves the museum (doesn't have to be super detailed)
