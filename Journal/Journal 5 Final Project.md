@@ -50,3 +50,23 @@
 	- once in the electrical room the player has to choose between one of three electrical boxes in which the code applies to and turns the power on, when they choose the correct electrical box they have to play a game where the player connects the same colored wires to each other to turn the power back on which opens the front door allowing them to leave (task 3)
 	- have a time indicator on the top left/right corners which states what time it is. if the clock hits midnight the game resets itself and the player has to do the tasks all over again (can have time go by faster every time it resets)
 	- create the outdoor area once the player leaves the museum (doesn't have to be super detailed)
+
+11/26/2026
+
+- created the ui, ticking down time, and reset for the game via what time it is in relation to midnight 
+- used and imported the following font from DaFont as it was the most accurate clock font I could find:
+	- https://www.dafont.com/ds-digital.font
+- fixed the lights in all of the rooms and started adding physical lights on the ceiling, still need to add a physical object for the spotlights and follow the rest of the to-do list
+
+11/27/2026
+
+- added the remaining cone spotlights to the gallery space and tweaked the shadows on the lights so they appear more realistic on the walls
+- added a flashlight to the player (followed the same settings as the walking simulator's flashlight)
+- made a script for the power being on and off across the museum (including the emissions on the game object's materials)
+- replaced the doors with the doors from this asset pack as they looked like more realistic doors that would be found in a museum setting, as they have handles with keyholes, and since some doors require keys to access them it worked a lot better. i did utilize the opening and closing door script from the previous door asset pack on these since that did function as intended and i wanted to keep that
+	- https://assetstore.unity.com/packages/3d/props/free-doors-with-keys-ready-to-open-349626
+- in that same vain, i imported an asset pack containing two types of keys that i placed in the scene for the player to pick up and use on the appropriate doors in order to access those respective rooms:
+	- https://assetstore.unity.com/packages/3d/props/tools/simple-low-poly-keys-3digitalis-231162
+- configured the EasyDoor (script name from previous door asset pack) prefabs throughout the museum
+- created a key pickup script, imported the crosshair game object and raycast script from the walking simulator for the interactable objects
+- created a script for the locking and unlocking of the electrical and inventory rooms, where they will remain locked until the player has picked up the appropriate keys for each room

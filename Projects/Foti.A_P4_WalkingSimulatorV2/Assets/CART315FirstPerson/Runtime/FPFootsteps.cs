@@ -6,7 +6,6 @@ namespace Cart315.FirstPerson
     [RequireComponent(typeof(FPController), typeof(AudioSource))]
     public class FPFootsteps : MonoBehaviour
     {
-        [Tooltip("Leave empty for silent movement. Drag your own audio clips here.")]
         [SerializeField] private AudioClip[] _sounds = Array.Empty<AudioClip>();
         [Tooltip("Horizontal metres travelled between steps; sprinting produces faster steps.")]
         [SerializeField, Min(0.1f)] private float _stepDistance = 1.8f;
