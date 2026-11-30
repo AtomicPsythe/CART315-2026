@@ -9,6 +9,11 @@ public class Raycast : MonoBehaviour
     private Camera _camera;
 
     private KeyPickup _keyPickup;
+    private PaperNote _paperNote;
+    private ElectricityPadlock _padlock;
+
+    // outline
+    private Outline _currentOutline;
 
     // crosshair
     [SerializeField] private Image crosshair;
@@ -25,43 +30,86 @@ public class Raycast : MonoBehaviour
     {
         if (Physics.Raycast(_camera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f)), transform.forward, out RaycastHit hit, rayLength))
         {
-            // if crosshair is on one of the keys, the crosshair turns red
+            // if crosshair is on an interactable object, the crosshair turns red
             var keyItem = hit.collider.GetComponentInParent<KeyPickup>();
+            var noteItem = hit.collider.GetComponentInParent<PaperNote>();
+            var padlockItem = hit.collider.GetComponentInParent<ElectricityPadlock>();
+
             if (keyItem != null)
             {
-                _keyPickup = keyItem;
-                HighlightCrosshair(true);
+                SetSelection(keyItem.gameObject, keyItem, null, null);
+            }
+            else if (noteItem != null)
+            {
+                SetSelection(noteItem.gameObject, null, noteItem, null);
+            }
+            else if (padlockItem != null && padlockItem.interactable)
+            {
+                SetSelection(padlockItem.gameObject, null, null, padlockItem);
             }
             else
             {
-                ClearKey();
+                ClearSelection();
             }
         }
-        else
+        else 
         {
-            ClearKey();
+            ClearSelection();
         }
 
-        if (_keyPickup != null)
-        {
-            bool pressedInteract = Input.GetKeyDown(interactKey) ||
-                (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame);
+        bool pressedInteract = Input.GetKeyDown(interactKey) ||
+            (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame);
 
-            if (pressedInteract)
+        if (pressedInteract)
+        {
+            if (_keyPickup != null)
             {
                 _keyPickup.CollectKey();
-                ClearKey();
+                ClearSelection();
+            }
+            else if (_paperNote != null)
+            {
+                _paperNote.Interact();
+                ClearSelection();
+            }
+            else if (_padlock != null)
+            {
+                _padlock.Interact();
+                ClearSelection();
             }
         }
+    } 
+
+    // enables the quick outline component on the object that is hovered
+    void SetSelection(GameObject targetObj, KeyPickup key, PaperNote note, ElectricityPadlock padlock)
+    {
+        if (_keyPickup == key && _paperNote == note && _padlock == padlock) return;
+
+        ClearSelection();
+        _keyPickup = key;
+        _paperNote = note;
+        _padlock = padlock;
+
+        _currentOutline = targetObj.GetComponentInChildren<Outline>();
+        if (_currentOutline != null)
+            _currentOutline.enabled = true;
+
+        HighlightCrosshair(true);
     }
 
-    void ClearKey()
+    // clears the red outline on the hovered objects
+    void ClearSelection()
     {
-        if (_keyPickup != null)
+        if (_currentOutline != null)
         {
-            HighlightCrosshair(false);
-            _keyPickup = null;
+            _currentOutline.enabled = false;
+            _currentOutline = null;
         }
+
+        _keyPickup = null;
+        _paperNote = null;
+        _padlock = null;
+        HighlightCrosshair(false);
     }
 
     void HighlightCrosshair(bool on)

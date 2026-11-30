@@ -82,7 +82,8 @@ public class TimeManager : MonoBehaviour
         loopCount++;
 
         // Reset any static player progress (like keys) before reloading
-        //PlayerKeys.ResetKeys();
+        PlayerKeys.ResetKeys();
+        LockedUnlockedDoors.ResetDoorStates();
 
         // reloads scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

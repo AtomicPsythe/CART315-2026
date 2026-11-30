@@ -70,3 +70,35 @@
 - configured the EasyDoor (script name from previous door asset pack) prefabs throughout the museum
 - created a key pickup script, imported the crosshair game object and raycast script from the walking simulator for the interactable objects
 - created a script for the locking and unlocking of the electrical and inventory rooms, where they will remain locked until the player has picked up the appropriate keys for each room
+
+11/28/2026
+
+- created the paper notes that the player has to interact with in the inventory
+- made them using the following image from Vecteezy:
+	- https://www.vecteezy.com/png/81827478-professional-sticky-note-mockup-for-messages-reminders-and-branding-designs
+- imported the following font from 1001 Fonts as it was the closest to handwriting:
+	- https://www.1001fonts.com/dirty-enough-font.html
+- imported the following asset pack from the unity asset store to have an outline on objects that are interactable, to make them easier to spot out for the player:
+	- https://assetstore.unity.com/packages/tools/particles-effects/quick-outline-115488
+- expanded my raycast script so that it detected when the crosshair was hovering over an interactable object and would highlight it using the outline asset pack
+- created papernote.cs to make the notes interractable using E to view them and E to unview them
+- ran into many issues with box colliders not picking up the intractability of the notes, wanting to disable the player but would disable the keyboard as well and clicking E too fast on the notes would not trigger them to open, but ended up working them out!
+- moved onto the padlocks in the electricity room, where i made the electricitypadlock script by following this youtube video on how to make an interactable lock:
+	- https://www.youtube.com/watch?v=YICmRoYrfeY
+- edited the raycast script again to have the player's crosshair notice the locks, as they are interactable
+- edited electricitypadlock.cs so that each padlock had its own independent code instead of all following the same code
+- made a submit button for the player after they have input a code for better quality of life when playing
+- added audio and status text feedback for correct and incorrect codes, as well as a message that appears if the player guesses the code for the incorrect electrical box, guiding them to try the other ones
+- have to still come up with the riddles on the art stands in the gallery to guide the player to the keys, and come up with the text on the notes that will give the player the 4-digit code for the padlock
+- will focus tomorrow on creating and wiring the colored wire connecting game which will turn back on all of the power, after successfully unlocking the correct padlock for the electrical box
+
+11/29/2026
+
+- constructed the wire game puzzle UI interface using a new canvas, UI images and UI panels
+- created wiregame.cs and followed a combination of the following two videos to construct the base of the mini game:
+	- https://www.youtube.com/watch?v=n2cYUbtt28M&list=PLrw9uFU6NhfOnEhqi7DRbx-eXiTrmbVGD&index=3
+	- https://www.youtube.com/watch?v=1feWTGGjv_0
+- encountered many issues with the mini game not appearing and the game completely freezing after the padlock sequence, but realized the main reason it wasn't working was because the videos did not build their mini games using the UI canvas. therefore, I added IBeginDragHandler, IDragHandler, IEndDragHandler, and RectTransform so each wire moves  from its left socket, rotates toward the cursor, stretches, and snaps onto its matching color
+- next configured the mini game so that once all of the wires were connected to one another, the UI goes away, the player regains control of themselves, the power is restored, and the exit doors are unlocked
+- encountered many issues with the wire game not appearing after the padlock sequence still, realized the issue lied in the electricitypadlock.cs script, as I needed to define the transition there without unfreezing the player in between the transition from one mini game to the other
+- realized during testing that I never locked the exit doors, so I added a power restored condition to the lockedunlockeddoors.cs script to give the option of setting doors to be unlocked via power instead of a key like the inventory or the electrical room
