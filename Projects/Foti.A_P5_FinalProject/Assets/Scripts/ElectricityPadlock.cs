@@ -27,6 +27,8 @@ public class ElectricityPadlock : MonoBehaviour
 
     // audio
     public AudioSource audioSource;
+    public AudioClip interactSound;
+    public AudioClip dialClickSound;
     public AudioClip incorrectSound;
     public AudioClip correctSound;
 
@@ -89,6 +91,10 @@ public class ElectricityPadlock : MonoBehaviour
         {
             _lockCharacterNumber[number] = 0;
         }
+
+        // plays a click like sound whenever a padlock dial number changes
+        if (audioSource != null && dialClickSound != null)
+            audioSource.PlayOneShot(dialClickSound);
         
         // clears incorrect message when the player changes a digit
         if (statusText != null)
@@ -195,6 +201,10 @@ public class ElectricityPadlock : MonoBehaviour
 
         if (LockCanvas != null)
             LockCanvas.SetActive(true);
+
+        // plays sound when opening the padlock view
+        if (audioSource != null && interactSound != null)
+            audioSource.PlayOneShot(interactSound);
 
         DisablePlayer(true);
         isOpen = true;

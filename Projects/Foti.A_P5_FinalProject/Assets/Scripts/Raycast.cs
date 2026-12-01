@@ -9,6 +9,7 @@ public class Raycast : MonoBehaviour
     private Camera _camera;
 
     private KeyPickup _keyPickup;
+    private ArtStands _artPlaque;
     private PaperNote _paperNote;
     private ElectricityPadlock _padlock;
 
@@ -33,19 +34,24 @@ public class Raycast : MonoBehaviour
             // if crosshair is on an interactable object, the crosshair turns red
             var keyItem = hit.collider.GetComponentInParent<KeyPickup>();
             var noteItem = hit.collider.GetComponentInParent<PaperNote>();
+            var artStand = hit.collider.GetComponentInParent<ArtStands>();
             var padlockItem = hit.collider.GetComponentInParent<ElectricityPadlock>();
 
             if (keyItem != null)
             {
-                SetSelection(keyItem.gameObject, keyItem, null, null);
+                SetSelection(keyItem.gameObject, keyItem, null, null, null);
             }
             else if (noteItem != null)
             {
-                SetSelection(noteItem.gameObject, null, noteItem, null);
+                SetSelection(noteItem.gameObject, null, noteItem, null, null);
+            }
+            else if (artStand != null)
+            {
+                SetSelection(artStand.gameObject, null, null, artStand, null);
             }
             else if (padlockItem != null && padlockItem.interactable)
             {
-                SetSelection(padlockItem.gameObject, null, null, padlockItem);
+                SetSelection(padlockItem.gameObject, null, null, null, padlockItem);
             }
             else
             {
@@ -72,6 +78,11 @@ public class Raycast : MonoBehaviour
                 _paperNote.Interact();
                 ClearSelection();
             }
+            else if (_artPlaque != null && !_artPlaque.IsReading)
+            {
+                _artPlaque.Interact();
+                ClearSelection();
+            }
             else if (_padlock != null)
             {
                 _padlock.Interact();
@@ -81,13 +92,14 @@ public class Raycast : MonoBehaviour
     } 
 
     // enables the quick outline component on the object that is hovered
-    void SetSelection(GameObject targetObj, KeyPickup key, PaperNote note, ElectricityPadlock padlock)
+    void SetSelection(GameObject targetObj, KeyPickup key, PaperNote note, ArtStands plaque, ElectricityPadlock padlock)
     {
-        if (_keyPickup == key && _paperNote == note && _padlock == padlock) return;
+        if (_keyPickup == key && _paperNote == note && _artPlaque == plaque && _padlock == padlock) return;
 
         ClearSelection();
         _keyPickup = key;
         _paperNote = note;
+        _artPlaque = plaque;
         _padlock = padlock;
 
         _currentOutline = targetObj.GetComponentInChildren<Outline>();
@@ -108,6 +120,7 @@ public class Raycast : MonoBehaviour
 
         _keyPickup = null;
         _paperNote = null;
+        _artPlaque = null;
         _padlock = null;
         HighlightCrosshair(false);
     }

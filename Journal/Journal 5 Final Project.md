@@ -102,3 +102,39 @@
 - next configured the mini game so that once all of the wires were connected to one another, the UI goes away, the player regains control of themselves, the power is restored, and the exit doors are unlocked
 - encountered many issues with the wire game not appearing after the padlock sequence still, realized the issue lied in the electricitypadlock.cs script, as I needed to define the transition there without unfreezing the player in between the transition from one mini game to the other
 - realized during testing that I never locked the exit doors, so I added a power restored condition to the lockedunlockeddoors.cs script to give the option of setting doors to be unlocked via power instead of a key like the inventory or the electrical room
+- now i can make the end sequence of the game, finalize the riddles in the gallery, the note contents in the inventory, add textures for the various paintings, and add various sounds across all elements of the game!
+
+11/30/2026
+
+- found and imported a bunch of sounds from pixabay for either interacting sounds, player sounds, ambiance music, or sound effects
+	- https://pixabay.com/sound-effects/household-indoor-footsteps-6385/
+	- https://pixabay.com/sound-effects/household-opening-door-411632/
+	- https://pixabay.com/sound-effects/film-special-effects-opening-the-front-door-210347/
+	- https://pixabay.com/sound-effects/film-special-effects-llaves-5keys-5-338162/
+	- https://pixabay.com/sound-effects/film-special-effects-paper-collect-3-186600/
+	- https://pixabay.com/sound-effects/household-old-padlock-73429/
+	- https://pixabay.com/sound-effects/film-special-effects-slow-cinematic-clock-ticking-357979/
+	- https://pixabay.com/sound-effects/technology-low-ui-error-buzz-608634/
+	- https://pixabay.com/sound-effects/film-special-effects-marimba-ui-ding-correct-4-443248/
+	- https://pixabay.com/sound-effects/film-special-effects-mouse-click-405462/
+	- https://pixabay.com/sound-effects/household-lamp-buzz-6132/
+	- https://pixabay.com/sound-effects/film-special-effects-high-voltage-spark-486895/
+	- https://pixabay.com/sound-effects/film-special-effects-electricity-buzz-404226/
+	- https://pixabay.com/sound-effects/film-special-effects-lightning-magic-4-378647/
+	- https://pixabay.com/music/mystery-creepy-horror-ambience-381940/
+	- https://pixabay.com/sound-effects/film-special-effects-whoosh-bright-panning-6-620360/
+	- https://pixabay.com/sound-effects/film-special-effects-nuclear-alarm-type-beat-386174/
+	- https://pixabay.com/sound-effects/film-special-effects-typing-sound-02-229861/
+	- https://pixabay.com/sound-effects/film-special-effects-metal-beaten-sfx-230501/
+- imported the following image to serve as the main menu and control menu backgrounds:
+	- https://www.turbosquid.com/FullPreview/2024333?dd_referrer=https%3A%2F%2Fwww.google.com%2F
+- created the main menu, controls, context, and game end scenes
+- created the art stands (for the interaction with the art stands -> followed the same code as the paper notes in the inventory with minor tweaks), the context scene (followed the same code as the game end scene with the typewriter and button with a fade in and out), the game end scene (typewriter style writing, with a fade in and out from the end sequence, and a button that prompts the player to play again or go back to the main menu if they wish), the game end trigger (when the player exits the museum, they step on the exit grounds and triggers the game end sequence), the main menu manager (to configure all of the buttons), and the menu music manager (to have the museum ambiance music play while the player peruses the menus)
+- added the image assets for the various paintings in the galley
+	- https://lescollection.com/blogs/journal/art-mythology?srsltid=AY6E962wKJ3CQS7iQjOwIdiEpAYxbZqK1jUpoFyi5f--dil0nIvPuc9o
+	- https://www.coolstoriesabout.art/p/famous-greek-mythology-paintings
+	- https://www.greekmythologyinart.com/lamia-2-waterhouse.html
+	- https://www.theoi.com/articles/what-are-the-most-famous-greek-mythology-paintings/
+	- https://artincontext.org/famous-greek-paintings-of-gods/
+- edited the electricitypadlock (for sound), papernote (note contents), raycast (to include the new interactable objects), timemanager (to log the times when the power came back on, the amount of player loops and when the player escaped the museum for the end sequence) , and wiregame (for sounds) scripts
+- the game is basically done from this point, all that is left to do is to playtest it a couple times and make sure everything works as intended and it is done!

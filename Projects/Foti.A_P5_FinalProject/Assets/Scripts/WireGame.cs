@@ -15,6 +15,13 @@ public class WireGame : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public MonoBehaviour[] frontExitDoors;
     public int totalWires = 4;
 
+    // audio
+    public AudioSource audioSource;
+    public AudioClip openPuzzleSound;
+    public AudioClip grabWireSound;
+    public AudioClip connectWireSound;
+    public AudioClip completePuzzleSound;
+
     // UI references and starting positions
     RectTransform rectTransform;
     Canvas parentCanvas;
@@ -32,10 +39,20 @@ public class WireGame : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         // resets the wire counter whenever the wire puzzle opens
         connectedWiresCount = 0;
         isConnected = false;
+
+        // plays the open wire game sound sound
+        if (audioSource == null)
+            audioSource = GetComponentInParent<AudioSource>();
+
+        if (audioSource != null && openPuzzleSound != null)
+            audioSource.PlayOneShot(openPuzzleSound);
     }
 
     void Start()
     {
+        if (audioSource == null)
+            audioSource = GetComponentInParent<AudioSource>();
+
         // sets up wire anchors and starting dimensions
         InitializeWire();
 
@@ -87,6 +104,10 @@ public class WireGame : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     // runs when the player first clicks and starts dragging a wire cap
     public void OnBeginDrag(PointerEventData eventData)
     {
+        // plays sound when grabbing a wire
+        if (audioSource != null && grabWireSound != null)
+            audioSource.PlayOneShot(grabWireSound);
+
         InitializeWire();
         if (isConnected) return;
         UpdateWire(eventData.position);
@@ -141,8 +162,11 @@ public class WireGame : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         // only increments the total count for the 4 draggable left wires
         if (matchingTarget != null)
         {
+            // plays connecting sound when a wire connects to its matching color
+            if (audioSource != null && connectWireSound != null)
+                audioSource.PlayOneShot(connectWireSound);
+
             connectedWiresCount++;
-            Debug.Log($"WireGame: Connected {connectedWiresCount} / {totalWires} wires");
 
             if (connectedWiresCount >= totalWires)
             {
@@ -153,6 +177,13 @@ public class WireGame : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     void CompletePuzzleAndRestorePower()
     {
+        // plays power restoration sound in world space so that it doesn't cut off when the mini game closes
+        if (completePuzzleSound != null)
+        {
+            Vector3 soundPos = Camera.main != null ? Camera.main.transform.position : transform.position;
+            AudioSource.PlayClipAtPoint(completePuzzleSound, soundPos);
+        }
+
         // unfreezes player and locks the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

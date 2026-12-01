@@ -13,8 +13,12 @@ public class PaperNote : MonoBehaviour
     public string digitValue = "4";
 
     // note contents
-    [TextArea(3, 6)]
     public string noteContent = "";
+
+    // audio
+    public AudioSource audioSource;
+    public AudioClip pickupSound;
+    public AudioClip exitSound;
 
     // UI for the paper notes
     public GameObject notePopupPanel;
@@ -33,6 +37,9 @@ public class PaperNote : MonoBehaviour
 
         if (player == null)
             player = FindFirstObjectByType<FPController>();
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     public void Interact()
@@ -43,6 +50,9 @@ public class PaperNote : MonoBehaviour
 
         if (notePopupPanel != null && noteBodyText != null)
         {
+            if (audioSource != null && pickupSound != null)
+                audioSource.PlayOneShot(pickupSound);
+
             // informs the player to press e again to close out of the note
             noteBodyText.text = noteContent + "\n\n[Press E to close]";
             notePopupPanel.SetActive(true);
@@ -55,6 +65,9 @@ public class PaperNote : MonoBehaviour
 
     void DisableNote()
     {
+        if (audioSource != null && exitSound != null)
+            audioSource.PlayOneShot(exitSound);
+
         if (notePopupPanel != null)
             notePopupPanel.SetActive(false);
 
