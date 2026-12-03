@@ -158,7 +158,7 @@ public class GameEnd : MonoBehaviour
 
         // resets game progress back to 0
         Time.timeScale = 1f;
-        TimeManager.loopCount = 1;
+        TimeManager.loopCount = 0;
         TimeManager.powerRestoredTime = "11:58 PM";
         PlayerKeys.ResetKeys();
         CodeProgress.ResetCode();

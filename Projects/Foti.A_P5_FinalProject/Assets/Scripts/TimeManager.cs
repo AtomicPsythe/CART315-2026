@@ -52,7 +52,7 @@ public class TimeManager : MonoBehaviour
         if (isResetting || loopPaused) return;
 
         // calculates the current active speed multiplier for the time based on how many loops have happened
-        float currentSpeedMultiplier = Mathf.Pow(speedIncreasePerLoop, loopCount - 1);
+        float currentSpeedMultiplier = Mathf.Pow(speedIncreasePerLoop, loopCount);
         float gameMinutesPassed = (Time.deltaTime / realSecondsPerGameMinute) * currentSpeedMultiplier;
 
         remainingGameMinutes -= gameMinutesPassed;

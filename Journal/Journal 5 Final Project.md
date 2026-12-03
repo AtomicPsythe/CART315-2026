@@ -160,3 +160,6 @@
 
 	As stated in my previous entry, today was more so of a cleanup and playtesting day. All that was done today was that I play tested the game a couple times to ensure its functionality was smooth and went through the game objects and files and cleaned them up. 
 
+12/3/2026
+
+	New spontaneous update today! After testing the game again last night, I noticed that whenever the player would partake in a loop, the end number of loops would be inaccurate. To solve this, I looked back in my time manager and game end code and saw that the default loop count was set to 1 so I changed it to 0 but that didn't solve it. Then I checked my canvases to ensure that I didn't apply the time manager script twice somewhere and low and behold I did! So I simply removed the unused time manager script and the loops at the end were now accurate! This taught me to always check your code and make sure that no script is applied twice in a scene, unless it's intentional.
