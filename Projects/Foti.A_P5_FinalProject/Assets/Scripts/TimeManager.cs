@@ -26,10 +26,10 @@ public class TimeManager : MonoBehaviour
     public float speedIncreasePerLoop = 1.25f;
 
     // continues across scene reloads so the loop speeds up each attempt
-    public static int loopCount = 1;
+    public static int loopCount = 0;
 
     // records the time when the power was restored by the player
-    public static string powerRestoredTime = "11:58 PM";
+    public static string powerRestoredTime = "";
 
     // minutes remaining in game
     private float remainingGameMinutes;
@@ -42,7 +42,7 @@ public class TimeManager : MonoBehaviour
     {
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
-        
+
         remainingGameMinutes = startingMinutesBeforeMidnight;
         UpdateTimeDisplay();
     }
@@ -105,7 +105,6 @@ public class TimeManager : MonoBehaviour
         }
 
         // visually resets the time back to 10:00
-        //timeText.text = $"{displayHour}:{displayMinute:00} PM";
         string formattedTime = $"{displayHour}:{displayMinute:00} PM";
         timeText.text = formattedTime;
 
@@ -121,7 +120,6 @@ public class TimeManager : MonoBehaviour
 
         // plays reset sound across the scene reload so it isn't cut off
         PlayPersistentSound(resetSound);
-
         loopCount++;
 
         // Reset any static player progress (like keys) before reloading

@@ -6,7 +6,7 @@ using Cart315.FirstPerson;
 public class ArtStands : MonoBehaviour
 {
     // art stand text
-    public string plaqueText = "EXHIBIT #01 — 'THE WATCHER'\n\nBehind the glass, all entrances are seen.\nWhere guests first greet the night, the brass keys gleam.";
+    public string plaqueText = "";
 
     // ui and audio
     public GameObject notePopupPanel;

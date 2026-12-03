@@ -10,9 +10,6 @@ public class LightManager : MonoBehaviour
     // exception for lights that remain on (player flashlight)
     public Light[] exemptLights;
 
-    // debug key for testing
-    public bool allowDebugKey = true;
-
     // array containing all of the lights in the scene that are tagged with "Light"
     private Light[] allSceneLights;
     private List<Material> fixtureMaterials = new List<Material>();
@@ -42,15 +39,6 @@ public class LightManager : MonoBehaviour
 
         // power begins on and active
         SetPower(!startWithPowerOutage);
-    }
-
-    void Update()
-    {
-        // debugging purposes, uses L to turn the lights on and off
-        if (allowDebugKey && Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame)
-        {
-            TogglePower();
-        }
     }
 
     public void TogglePower()

@@ -17,7 +17,7 @@ public class Context : MonoBehaviour
 
     // context text
     [SerializeField] private TMP_Text contextText;
-    [TextArea(6, 15)]
+    
     [SerializeField] private string introBriefing =
         "MUSEUM NIGHT SHIFT — BRIEFING LOG\n" +
         "--------------------------------------------------\n" +
